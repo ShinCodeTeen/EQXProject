@@ -1,0 +1,430 @@
+<UserControl x:Class="EQX.UI.Controls.RobotUVWView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:EQX.UI.Controls"
+             mc:Ignorable="d"
+             d:DesignHeight="500"
+             d:DesignWidth="780">
+    <UserControl.Resources>
+        <Style x:Key="MotionViewToggleCheckBoxStyle" TargetType="{x:Type CheckBox}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type CheckBox}">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="#d3d5d6"
+                                BorderThickness="1"
+                                CornerRadius="2">
+                            <TextBlock HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       FontWeight="Bold"
+                                       FontSize="14"
+                                       Text="{TemplateBinding Content}"
+                                       TextAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="IsChecked" Value="True" />
+            <Setter Property="Content" Value="JOG" />
+            <Setter Property="Background" Value="#FAFBFC" />
+            <Setter Property="Foreground" Value="#24292E" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="False">
+                    <Setter Property="Content" Value="INC" />
+                    <Setter Property="Background" Value="Coral" />
+                    <Setter Property="Foreground" Value="{StaticResource HighLightBackgroundColor}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CoordModeCheckBoxStyle" TargetType="{x:Type CheckBox}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type CheckBox}">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{StaticResource PrimaryBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="2">
+                            <TextBlock HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       FontWeight="Bold"
+                                       FontSize="12"
+                                       Text="{TemplateBinding Content}"
+                                       TextAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="IsChecked" Value="True" />
+            <Setter Property="Content" Value="Cartesian" />
+            <Setter Property="Background" Value="#F8FAFC" />
+            <Setter Property="Foreground" Value="#0F172A" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="False">
+                    <Setter Property="Content" Value="Joint" />
+                    <Setter Property="Background" Value="#0284C7" />
+                    <Setter Property="Foreground" Value="White" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="6">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="8" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                BorderBrush="{StaticResource PrimaryBorderBrush}"
+                BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="34" />
+                    <RowDefinition Height="42" />
+                    <RowDefinition Height="42" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="80" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.RowSpan="3" Grid.Column="0" BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="0,0,1,0" />
+                <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="7" BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="0,0,0,1" />
+                <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="7" BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="0,0,0,1" />
+
+                <Border Grid.RowSpan="3" Grid.Column="1" BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="0,0,1,0" />
+                <Border Grid.RowSpan="3" Grid.Column="2" BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="0,0,1,0" />
+                <Border Grid.RowSpan="3" Grid.Column="3" BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="0,0,1,0" />
+                <Border Grid.RowSpan="3" Grid.Column="4" BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="0,0,1,0" />
+                <Border Grid.RowSpan="3" Grid.Column="5" BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="0,0,1,0" />
+
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="X (mm)" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="Y (mm)" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock Grid.Row="0" Grid.Column="3" Text="Rz (deg)" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock Grid.Row="0" Grid.Column="4" Text="U (mm)" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock Grid.Row="0" Grid.Column="5" Text="V (mm)" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock Grid.Row="0" Grid.Column="6" Text="W (mm)" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Current" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Target" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+                <TextBox x:Name="TxtCurrentX" Grid.Row="1" Grid.Column="1" Text="0.000" IsReadOnly="True"
+                         Background="{StaticResource DisabledBorderBrush}" Foreground="{StaticResource HighLightBackgroundConstrastColor}"
+                         TextAlignment="Center" VerticalContentAlignment="Center" FontWeight="Bold" Margin="3" />
+                <TextBox x:Name="TxtCurrentY" Grid.Row="1" Grid.Column="2" Text="0.000" IsReadOnly="True"
+                         Background="{StaticResource DisabledBorderBrush}" Foreground="{StaticResource HighLightBackgroundConstrastColor}"
+                         TextAlignment="Center" VerticalContentAlignment="Center" FontWeight="Bold" Margin="3" />
+                <TextBox x:Name="TxtCurrentRz" Grid.Row="1" Grid.Column="3" Text="0.000" IsReadOnly="True"
+                         Background="{StaticResource DisabledBorderBrush}" Foreground="{StaticResource HighLightBackgroundConstrastColor}"
+                         TextAlignment="Center" VerticalContentAlignment="Center" FontWeight="Bold" Margin="3" />
+                <TextBox x:Name="TxtCurrentU" Grid.Row="1" Grid.Column="4" Text="0.000" IsReadOnly="True"
+                         Background="{StaticResource DisabledBorderBrush}" Foreground="{StaticResource HighLightBackgroundConstrastColor}"
+                         TextAlignment="Center" VerticalContentAlignment="Center" FontWeight="Bold" Margin="3" />
+                <TextBox x:Name="TxtCurrentV" Grid.Row="1" Grid.Column="5" Text="0.000" IsReadOnly="True"
+                         Background="{StaticResource DisabledBorderBrush}" Foreground="{StaticResource HighLightBackgroundConstrastColor}"
+                         TextAlignment="Center" VerticalContentAlignment="Center" FontWeight="Bold" Margin="3" />
+                <TextBox x:Name="TxtCurrentW" Grid.Row="1" Grid.Column="6" Text="0.000" IsReadOnly="True"
+                         Background="{StaticResource DisabledBorderBrush}" Foreground="{StaticResource HighLightBackgroundConstrastColor}"
+                         TextAlignment="Center" VerticalContentAlignment="Center" FontWeight="Bold" Margin="3" />
+
+                <TextBox x:Name="TxtTargetX" Grid.Row="2" Grid.Column="1" Text="0.000" TextChanged="TxtTarget_TextChanged"
+                         IsReadOnly="True" PreviewMouseLeftButtonDown="NumericValue_MouseDown" PreviewKeyDown="NumericValue_KeyDown"
+                         Background="{StaticResource HighLightBackgroundConstrastColor}" Foreground="{StaticResource DarkBackgroundColor}"
+                         TextAlignment="Center" VerticalContentAlignment="Center" FontWeight="Bold" Margin="3" />
+                <TextBox x:Name="TxtTargetY" Grid.Row="2" Grid.Column="2" Text="0.000" TextChanged="TxtTarget_TextChanged"
+                         IsReadOnly="True" PreviewMouseLeftButtonDown="NumericValue_MouseDown" PreviewKeyDown="NumericValue_KeyDown"
+                         Background="{StaticResource HighLightBackgroundConstrastColor}" Foreground="{StaticResource DarkBackgroundColor}"
+                         TextAlignment="Center" VerticalContentAlignment="Center" FontWeight="Bold" Margin="3" />
+                <TextBox x:Name="TxtTargetRz" Grid.Row="2" Grid.Column="3" Text="0.000" TextChanged="TxtTarget_TextChanged"
+                         IsReadOnly="True" PreviewMouseLeftButtonDown="NumericValue_MouseDown" PreviewKeyDown="NumericValue_KeyDown"
+                         Background="{StaticResource HighLightBackgroundConstrastColor}" Foreground="{StaticResource DarkBackgroundColor}"
+                         TextAlignment="Center" VerticalContentAlignment="Center" FontWeight="Bold" Margin="3" />
+                <TextBox x:Name="TxtTargetU" Grid.Row="2" Grid.Column="4" Text="0.000" IsReadOnly="True"
+                         Background="{StaticResource DisabledBorderBrush}" Foreground="{StaticResource HighLightBackgroundConstrastColor}"
+                         TextAlignment="Center" VerticalContentAlignment="Center" FontWeight="Bold" Margin="3" />
+                <TextBox x:Name="TxtTargetV" Grid.Row="2" Grid.Column="5" Text="0.000" IsReadOnly="True"
+                         Background="{StaticResource DisabledBorderBrush}" Foreground="{StaticResource HighLightBackgroundConstrastColor}"
+                         TextAlignment="Center" VerticalContentAlignment="Center" FontWeight="Bold" Margin="3" />
+                <TextBox x:Name="TxtTargetW" Grid.Row="2" Grid.Column="6" Text="0.000" IsReadOnly="True"
+                         Background="{StaticResource DisabledBorderBrush}" Foreground="{StaticResource HighLightBackgroundConstrastColor}"
+                         TextAlignment="Center" VerticalContentAlignment="Center" FontWeight="Bold" Margin="3" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="3*" />
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="3*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Row="0" Grid.Column="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="5" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="1"
+                                Background="{Binding Robot.Status.IsServoOn, RelativeSource={RelativeSource AncestorType={x:Type local:RobotUVWView}}, Converter={StaticResource BooleanToOnOffBrushConverter}}" />
+                        <local:ImageButton x:Name="ButtonServoOn" Grid.Column="1"
+                                           Content="{DynamicResource str_ServoOn}"
+                                           Image="{StaticResource image_motor_selected}"
+                                           DisabledImage="{StaticResource image_motor_normal_light}"
+                                           Padding="7" Click="ButtonServoOn_Click" />
+                    </Grid>
+
+                    <Grid Grid.Row="0" Grid.Column="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="5" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="1"
+                                Background="{Binding Robot.Status.IsHomeDone, RelativeSource={RelativeSource AncestorType={x:Type local:RobotUVWView}}, Converter={StaticResource BooleanToOnOffBrushConverter}}" />
+                        <local:ImageButton x:Name="ButtonHome" Grid.Column="1"
+                                           Content="{DynamicResource str_Origin}"
+                                           Image="{StaticResource image_home_selected}"
+                                           DisabledImage="{StaticResource image_home_normal_light}"
+                                           Padding="7" Click="ButtonHome_Click" />
+                    </Grid>
+
+                    <Grid Grid.Row="2" Grid.Column="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="5" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="1" />
+                        <local:ImageButton x:Name="ButtonStop" Grid.Column="1"
+                                           Content="{DynamicResource str_Stop}"
+                                           Image="{StaticResource image_stop_selected}"
+                                           DisabledImage="{StaticResource image_stop_disable}"
+                                           Padding="7" Click="ButtonStop_Click" />
+                    </Grid>
+
+                    <Grid Grid.Row="2" Grid.Column="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="5" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="1"
+                                Background="{Binding Robot.Status.IsAlarm, RelativeSource={RelativeSource AncestorType={x:Type local:RobotUVWView}}, Converter={StaticResource BooleanToOnOffBrushConverter}, ConverterParameter=true}" />
+                        <local:ImageButton x:Name="ButtonAlarmReset" Grid.Column="1"
+                                           Content="{DynamicResource str_AlarmReset}"
+                                           Image="{StaticResource image_alarm_reset_selected}"
+                                           DisabledImage="{StaticResource image_alarm_reset_normal_light}"
+                                           Padding="7" Click="ButtonAlarmReset_Click" />
+                    </Grid>
+
+                    <Grid Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="5" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="1"
+                                Background="{Binding Robot.Status.IsMoving, RelativeSource={RelativeSource AncestorType={x:Type local:RobotUVWView}}, Converter={StaticResource BooleanToOnOffBrushConverter}}" />
+                        <local:ImageButton x:Name="ButtonMovePtp" Grid.Column="1"
+                                           Content="Move PTP"
+                                           Image="{StaticResource image_move_selected}"
+                                           DisabledImage="{StaticResource image_move_normal_light}"
+                                           Padding="7" Click="ButtonMovePtp_Click" />
+                    </Grid>
+                </Grid>
+            </Grid>
+
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="38" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="6" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="0,0,1,0"
+                                    Background="{Binding Robot.Status.IsConnected, RelativeSource={RelativeSource AncestorType={x:Type local:RobotUVWView}}, Converter={StaticResource BooleanToOnOffBrushConverter}}" />
+                            <TextBlock Grid.Column="1" Text="Conn." ToolTip="Robot Connection Status" FontWeight="Bold"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="1" BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="0,1,1,1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="6" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="0,0,1,0"
+                                    Background="{Binding Robot.Status.IsMoving, RelativeSource={RelativeSource AncestorType={x:Type local:RobotUVWView}}, Converter={StaticResource BooleanToOnOffBrushConverter}}" />
+                            <TextBlock Grid.Column="1" Text="Move" ToolTip="Motion Status (Busy)" FontWeight="Bold"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="2" BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="0,1,1,1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="6" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="0,0,1,0"
+                                    Background="{Binding Robot.Status.IsServoOn, RelativeSource={RelativeSource AncestorType={x:Type local:RobotUVWView}}, Converter={StaticResource BooleanToOnOffBrushConverter}}" />
+                            <TextBlock Grid.Column="1" Text="Servo" ToolTip="Servo State" FontWeight="Bold"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="3" BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="0,1,1,1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="6" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border BorderBrush="{StaticResource PrimaryBorderBrush}" BorderThickness="0,0,1,0"
+                                    Background="{Binding Robot.Status.IsAlarm, RelativeSource={RelativeSource AncestorType={x:Type local:RobotUVWView}}, Converter={StaticResource BooleanToOnOffBrushConverter}, ConverterParameter=true}" />
+                            <TextBlock Grid.Column="1" Text="Alarm" ToolTip="Alarm State" FontWeight="Bold"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="8" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="8" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <local:ImageButton x:Name="BtnTopLeft"
+                                       Grid.Row="0" Grid.Column="0"
+                                       Content="Rz-" Tag="Rz-"
+                                       Image="{StaticResource image_turn_left_selected}"
+                                       DisabledImage="{StaticResource image_turn_left_normal_light}"
+                                       Padding="6"
+                                       PreviewMouseDown="BtnJog_PreviewMouseDown"
+                                       PreviewMouseUp="BtnJog_PreviewMouseUp"
+                                       MouseLeave="BtnJog_MouseLeave" />
+
+                    <local:ImageButton x:Name="BtnTopMid"
+                                       Grid.Row="0" Grid.Column="2"
+                                       Content="Y+" Tag="Y+"
+                                       Image="{StaticResource image_up_selected}"
+                                       DisabledImage="{StaticResource image_up_normal_light}"
+                                       Padding="6"
+                                       PreviewMouseDown="BtnJog_PreviewMouseDown"
+                                       PreviewMouseUp="BtnJog_PreviewMouseUp"
+                                       MouseLeave="BtnJog_MouseLeave" />
+
+                    <local:ImageButton x:Name="BtnTopRight"
+                                       Grid.Row="0" Grid.Column="4"
+                                       Content="Rz+" Tag="Rz+"
+                                       Image="{StaticResource image_turn_right_selected}"
+                                       DisabledImage="{StaticResource image_turn_right_normal_light}"
+                                       Padding="6"
+                                       PreviewMouseDown="BtnJog_PreviewMouseDown"
+                                       PreviewMouseUp="BtnJog_PreviewMouseUp"
+                                       MouseLeave="BtnJog_MouseLeave" />
+
+                    <local:ImageButton x:Name="BtnMidLeft"
+                                       Grid.Row="2" Grid.Column="0"
+                                       Content="X-" Tag="X-"
+                                       Image="{StaticResource image_left_selected}"
+                                       DisabledImage="{StaticResource image_left_normal_light}"
+                                       Padding="6"
+                                       PreviewMouseDown="BtnJog_PreviewMouseDown"
+                                       PreviewMouseUp="BtnJog_PreviewMouseUp"
+                                       MouseLeave="BtnJog_MouseLeave" />
+
+                    <ComboBox x:Name="CboJogValue"
+                              Grid.Row="2" Grid.Column="2"
+                              SelectedIndex="1" />
+
+                    <local:ImageButton x:Name="BtnMidRight"
+                                       Grid.Row="2" Grid.Column="4"
+                                       Content="X+" Tag="X+"
+                                       Image="{StaticResource image_right_selected}"
+                                       DisabledImage="{StaticResource image_right_normal_light}"
+                                       Padding="6"
+                                       PreviewMouseDown="BtnJog_PreviewMouseDown"
+                                       PreviewMouseUp="BtnJog_PreviewMouseUp"
+                                       MouseLeave="BtnJog_MouseLeave" />
+
+                    <CheckBox x:Name="BtnCoordMode"
+                              Grid.Row="4" Grid.Column="0"
+                              Style="{StaticResource CoordModeCheckBoxStyle}"
+                              IsChecked="True"
+                              Click="BtnCoordMode_Click" />
+
+                    <local:ImageButton x:Name="BtnBotMid"
+                                       Grid.Row="4" Grid.Column="2"
+                                       Content="Y-" Tag="Y-"
+                                       Image="{StaticResource image_down_selected}"
+                                       DisabledImage="{StaticResource image_down_normal_light}"
+                                       Padding="6"
+                                       PreviewMouseDown="BtnJog_PreviewMouseDown"
+                                       PreviewMouseUp="BtnJog_PreviewMouseUp"
+                                       MouseLeave="BtnJog_MouseLeave" />
+
+                    <CheckBox x:Name="JogMode"
+                              Grid.Row="4" Grid.Column="4"
+                              Style="{StaticResource MotionViewToggleCheckBoxStyle}"
+                              IsChecked="True"
+                              Click="JogMode_Click" />
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,554 @@
+<UserControl x:Class="EQX.UI.Controls.RobotTwoAxisView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:local="clr-namespace:EQX.UI.Controls"
+             mc:Ignorable="d"
+             d:DesignHeight="500"
+             d:DesignWidth="760">
+    <Grid Margin="6">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="8" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Current and target positions -->
+        <Border Grid.Row="0"
+                    BorderBrush="{StaticResource PrimaryBorderBrush}"
+                    BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="34" />
+                    <RowDefinition Height="42" />
+                    <RowDefinition Height="42" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.RowSpan="3"
+                            Grid.Column="0"
+                            BorderBrush="{StaticResource PrimaryBorderBrush}"
+                            BorderThickness="0,0,1,0" />
+                <Border Grid.Row="0"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="5"
+                            BorderBrush="{StaticResource PrimaryBorderBrush}"
+                            BorderThickness="0,0,0,1" />
+                <Border Grid.Row="1"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="5"
+                            BorderBrush="{StaticResource PrimaryBorderBrush}"
+                            BorderThickness="0,0,0,1" />
+
+                <Border Grid.RowSpan="3"
+                            Grid.Column="1"
+                            BorderBrush="{StaticResource PrimaryBorderBrush}"
+                            BorderThickness="0,0,1,0" />
+                <Border Grid.RowSpan="3"
+                            Grid.Column="2"
+                            BorderBrush="{StaticResource PrimaryBorderBrush}"
+                            BorderThickness="0,0,1,0" />
+                <Border Grid.RowSpan="3"
+                            Grid.Column="3"
+                            BorderBrush="{StaticResource PrimaryBorderBrush}"
+                            BorderThickness="0,0,1,0" />
+
+                <TextBlock Grid.Row="0"
+                               Grid.Column="1"
+                               Text="X (mm)"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                <TextBlock Grid.Row="0"
+                               Grid.Column="2"
+                               Text="Z (mm)"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                <TextBlock Grid.Row="0"
+                               Grid.Column="3"
+                               Text="θ1 (deg)"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                <TextBlock Grid.Row="0"
+                               Grid.Column="4"
+                               Text="θ2 (deg)"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+
+                <TextBlock Grid.Row="1"
+                               Grid.Column="0"
+                               Text="Current"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                <TextBlock Grid.Row="2"
+                               Grid.Column="0"
+                               Text="Target"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+
+                <TextBox x:Name="TxtCurrentX"
+                         Grid.Row="1"
+                         Grid.Column="1"
+                         Text="0.000"
+                         IsReadOnly="True"
+                         Background="{StaticResource DisabledBorderBrush}"
+                         Foreground="{StaticResource HighLightBackgroundConstrastColor}"
+                         TextAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         FontWeight="Bold"
+                         Margin="4" />
+                <TextBox x:Name="TxtCurrentZ"
+                         Grid.Row="1"
+                         Grid.Column="2"
+                         Text="0.000"
+                         IsReadOnly="True"
+                         Background="{StaticResource DisabledBorderBrush}"
+                         Foreground="{StaticResource HighLightBackgroundConstrastColor}"
+                         TextAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         FontWeight="Bold"
+                         Margin="4" />
+                <TextBox x:Name="TxtTheta1"
+                         Grid.Row="1"
+                         Grid.Column="3"
+                         Text="0.000"
+                         IsReadOnly="True"
+                         Background="{StaticResource DisabledBorderBrush}"
+                         Foreground="{StaticResource HighLightBackgroundConstrastColor}"
+                         TextAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         FontWeight="Bold"
+                         Margin="4" />
+                <TextBox x:Name="TxtTheta2"
+                         Grid.Row="1"
+                         Grid.Column="4"
+                         Text="0.000"
+                         IsReadOnly="True"
+                         Background="{StaticResource DisabledBorderBrush}"
+                         Foreground="{StaticResource HighLightBackgroundConstrastColor}"
+                         TextAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         FontWeight="Bold"
+                         Margin="4" />
+
+                <TextBox x:Name="TxtTargetX"
+                         Grid.Row="2"
+                         Grid.Column="1"
+                         Text="0.000"
+                         TextChanged="TxtTarget_TextChanged"
+                         IsReadOnly="True" PreviewMouseLeftButtonDown="NumericValue_MouseDown"
+                         PreviewKeyDown="NumericValue_KeyDown"
+                         Background="{StaticResource HighLightBackgroundConstrastColor}"
+                         Foreground="{StaticResource DarkBackgroundColor}"
+                         TextAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         FontWeight="Bold"
+                         Margin="4" />
+                <TextBox x:Name="TxtTargetZ"
+                         Grid.Row="2"
+                         Grid.Column="2"
+                         Text="0.000"
+                         TextChanged="TxtTarget_TextChanged"
+                         IsReadOnly="True" PreviewMouseLeftButtonDown="NumericValue_MouseDown"
+                         PreviewKeyDown="NumericValue_KeyDown"
+                         Background="{StaticResource HighLightBackgroundConstrastColor}"
+                         Foreground="{StaticResource DarkBackgroundColor}"
+                         TextAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         FontWeight="Bold"
+                         Margin="4" />
+                <TextBox x:Name="TxtTargetTheta1"
+                         Grid.Row="2"
+                         Grid.Column="3"
+                         Text="0.000"
+                         IsReadOnly="True"
+                         Background="{StaticResource DisabledBorderBrush}"
+                         Foreground="{StaticResource HighLightBackgroundConstrastColor}"
+                         TextAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         FontWeight="Bold"
+                         Margin="4" />
+                <TextBox x:Name="TxtTargetTheta2"
+                         Grid.Row="2"
+                         Grid.Column="4"
+                         Text="0.000"
+                         IsReadOnly="True"
+                         Background="{StaticResource DisabledBorderBrush}"
+                         Foreground="{StaticResource HighLightBackgroundConstrastColor}"
+                         TextAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         FontWeight="Bold"
+                         Margin="4" />
+            </Grid>
+        </Border>
+
+        <!-- System, move and jog controls -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="18" />
+                <ColumnDefinition Width="3*" />
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="2*" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="3*" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Row="0"
+                              Grid.Column="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="5" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border BorderBrush="{StaticResource PrimaryBorderBrush}"
+                                    BorderThickness="1"
+                                    Background="{Binding Robot.Status.IsServoOn,
+                                                         RelativeSource={RelativeSource AncestorType={x:Type local:RobotTwoAxisView}},
+                                                         Converter={StaticResource BooleanToOnOffBrushConverter}}" />
+                            <local:ImageButton x:Name="ButtonServoOn"
+                                               Grid.Column="1"
+                                               Content="{DynamicResource str_ServoOn}"
+                                               Image="{StaticResource image_motor_selected}"
+                                               DisabledImage="{StaticResource image_motor_normal_light}"
+                                               Padding="7"
+                                               Click="ButtonServoOn_Click" />
+                    </Grid>
+
+                    <Grid Grid.Row="0"
+                              Grid.Column="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="5" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border BorderBrush="{StaticResource PrimaryBorderBrush}"
+                                    BorderThickness="1"
+                                    Background="{Binding Robot.Status.IsHomeDone,
+                                                         RelativeSource={RelativeSource AncestorType={x:Type local:RobotTwoAxisView}},
+                                                         Converter={StaticResource BooleanToOnOffBrushConverter}}" />
+                            <local:ImageButton x:Name="ButtonHome"
+                                               Grid.Column="1"
+                                               Content="{DynamicResource str_Origin}"
+                                               Image="{StaticResource image_home_selected}"
+                                               DisabledImage="{StaticResource image_home_normal_light}"
+                                               Padding="7"
+                                               Click="ButtonHome_Click" />
+                    </Grid>
+
+                    <Grid Grid.Row="2"
+                              Grid.Column="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="5" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border BorderBrush="{StaticResource PrimaryBorderBrush}"
+                                    BorderThickness="1" />
+                            <local:ImageButton x:Name="ButtonStop"
+                                               Grid.Column="1"
+                                               Content="{DynamicResource str_Stop}"
+                                               Image="{StaticResource image_stop_selected}"
+                                               DisabledImage="{StaticResource image_stop_disable}"
+                                               Padding="7"
+                                               Click="ButtonStop_Click" />
+                    </Grid>
+
+                    <Grid Grid.Row="2"
+                              Grid.Column="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="5" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border BorderBrush="{StaticResource PrimaryBorderBrush}"
+                                    BorderThickness="1"
+                                    Background="{Binding Robot.Status.IsAlarm,
+                                                         RelativeSource={RelativeSource AncestorType={x:Type local:RobotTwoAxisView}},
+                                                         Converter={StaticResource BooleanToOnOffBrushConverter},
+                                                         ConverterParameter=true}" />
+                            <local:ImageButton x:Name="ButtonAlarmReset"
+                                               Grid.Column="1"
+                                               Content="{DynamicResource str_AlarmReset}"
+                                               Image="{StaticResource image_alarm_reset_selected}"
+                                               DisabledImage="{StaticResource image_alarm_reset_normal_light}"
+                                               Padding="7"
+                                               Click="ButtonAlarmReset_Click" />
+                    </Grid>
+                </Grid>
+
+                <Grid Grid.Row="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="4" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                        <local:ImageButton x:Name="ButtonMovePtp"
+                                           Grid.Row="0"
+                                           Content="Move PTP"
+                                           Image="{StaticResource image_move_selected}"
+                                           DisabledImage="{StaticResource image_move_normal_light}"
+                                           Padding="7"
+                                           Click="ButtonMovePtp_Click" />
+                        <local:ImageButton x:Name="ButtonMoveLinear"
+                                           Grid.Row="2"
+                                           Content="Move LIN"
+                                           Image="{StaticResource image_move_selected}"
+                                           DisabledImage="{StaticResource image_move_normal_light}"
+                                           Padding="7"
+                                           Click="ButtonMoveLinear_Click" />
+                        <local:ImageButton x:Name="ButtonMoveCir"
+                                           Grid.Row="4"
+                                           Content="Move CIR"
+                                           Image="{StaticResource image_move_selected}"
+                                           DisabledImage="{StaticResource image_move_normal_light}"
+                                           Padding="7"
+                                           Click="ButtonMoveCir_Click" />
+                </Grid>
+            </Grid>
+
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="38" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Robot status and motion settings -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="0.9*" />
+                        <ColumnDefinition Width="0.9*" />
+                        <ColumnDefinition Width="1.05*" />
+                        <ColumnDefinition Width="1.15*" />
+                        <ColumnDefinition Width="1.4*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            BorderBrush="{StaticResource PrimaryBorderBrush}"
+                            BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="5" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border BorderBrush="{StaticResource PrimaryBorderBrush}"
+                                    BorderThickness="0,0,1,0"
+                                    Background="{Binding Robot.Status.IsConnected,
+                                                         RelativeSource={RelativeSource AncestorType={x:Type local:RobotTwoAxisView}},
+                                                         Converter={StaticResource BooleanToOnOffBrushConverter}}" />
+                            <TextBlock Grid.Column="1"
+                                       Text="Conn."
+                                       ToolTip="Robot connection status"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            BorderBrush="{StaticResource PrimaryBorderBrush}"
+                            BorderThickness="0,1,1,1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="5" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border BorderBrush="{StaticResource PrimaryBorderBrush}"
+                                    BorderThickness="0,0,1,0"
+                                    Background="{Binding Robot.Status.IsMoving,
+                                                         RelativeSource={RelativeSource AncestorType={x:Type local:RobotTwoAxisView}},
+                                                         Converter={StaticResource BooleanToOnOffBrushConverter}}" />
+                            <TextBlock Grid.Column="1"
+                                       Text="Move"
+                                       ToolTip="Robot motion status"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="2"
+                            BorderBrush="{StaticResource PrimaryBorderBrush}"
+                            BorderThickness="0,1,1,1">
+                        <TextBlock Text="Curve"
+                                   ToolTip="Circular move curvature"
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+
+                    <Border Grid.Column="3"
+                            BorderBrush="{StaticResource PrimaryBorderBrush}"
+                            BorderThickness="0,1,1,1">
+                        <Grid Margin="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="TxtArcHeight"
+                                     Grid.Column="0"
+                                     Text="20.0"
+                                     ToolTip="Arc Height (10 - 30 mm)"
+                                     TextAlignment="Center"
+                                     VerticalContentAlignment="Center"
+                                     FontWeight="Bold"
+                                     IsReadOnly="True" PreviewMouseLeftButtonDown="NumericValue_MouseDown"
+                                     PreviewKeyDown="NumericValue_KeyDown" />
+                            <TextBlock Grid.Column="1"
+                                       Text="mm"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center"
+                                       Margin="2,0,4,0" />
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="4"
+                            BorderBrush="{StaticResource PrimaryBorderBrush}"
+                            BorderThickness="0,1,1,1">
+                        <ComboBox x:Name="CboJogMode" Margin="4" />
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                            <RowDefinition Height="12" />
+                        <RowDefinition Height="*" />
+                            <RowDefinition Height="12" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                        <local:ImageButton x:Name="BtnR1Minus"
+                                           Grid.Row="0"
+                                           Grid.Column="0"
+                                           Content="R1-"
+                                           Tag="R1-"
+                                           Image="{StaticResource image_turn_right_selected}"
+                                           DisabledImage="{StaticResource image_turn_right_normal_light}"
+                                           Padding="8"
+                                           PreviewMouseDown="BtnJog_PreviewMouseDown"
+                                           PreviewMouseUp="BtnJog_PreviewMouseUp"
+                                           MouseLeave="BtnJog_MouseLeave" />
+                    <local:ImageButton x:Name="BtnZPlus"
+                                           Grid.Row="0"
+                                           Grid.Column="2"
+                                           Content="Z+"
+                                           Tag="Z+"
+                                           Image="{StaticResource image_up_selected}"
+                                           DisabledImage="{StaticResource image_up_normal_light}"
+                                           Padding="8"
+                                           PreviewMouseDown="BtnJog_PreviewMouseDown"
+                                           PreviewMouseUp="BtnJog_PreviewMouseUp"
+                                           MouseLeave="BtnJog_MouseLeave" />
+                        <local:ImageButton x:Name="BtnR1Plus"
+                                           Grid.Row="0"
+                                           Grid.Column="4"
+                                           Content="R1+"
+                                           Tag="R1+"
+                                           Image="{StaticResource image_turn_left_selected}"
+                                           DisabledImage="{StaticResource image_turn_left_normal_light}"
+                                           Padding="8"
+                                           PreviewMouseDown="BtnJog_PreviewMouseDown"
+                                           PreviewMouseUp="BtnJog_PreviewMouseUp"
+                                           MouseLeave="BtnJog_MouseLeave" />
+
+                    <local:ImageButton x:Name="BtnXMinus"
+                                           Grid.Row="2"
+                                           Grid.Column="0"
+                                           Content="X-"
+                                           Tag="X-"
+                                           Image="{StaticResource image_left_selected}"
+                                           DisabledImage="{StaticResource image_left_normal_light}"
+                                           Padding="8"
+                                           PreviewMouseDown="BtnJog_PreviewMouseDown"
+                                           PreviewMouseUp="BtnJog_PreviewMouseUp"
+                                           MouseLeave="BtnJog_MouseLeave" />
+                    <ComboBox x:Name="CboJogValue"
+                                  Grid.Row="2"
+                                  Grid.Column="2"
+                                  SelectedIndex="1" />
+                    <local:ImageButton x:Name="BtnXPlus"
+                                           Grid.Row="2"
+                                           Grid.Column="4"
+                                           Content="X+"
+                                           Tag="X+"
+                                           Image="{StaticResource image_right_selected}"
+                                           DisabledImage="{StaticResource image_right_normal_light}"
+                                           Padding="8"
+                                           PreviewMouseDown="BtnJog_PreviewMouseDown"
+                                           PreviewMouseUp="BtnJog_PreviewMouseUp"
+                                           MouseLeave="BtnJog_MouseLeave" />
+
+                        <local:ImageButton x:Name="BtnR2Minus"
+                                           Grid.Row="4"
+                                           Grid.Column="0"
+                                           Content="R2-"
+                                           Tag="R2-"
+                                           Image="{StaticResource image_turn_left_selected}"
+                                           DisabledImage="{StaticResource image_turn_left_normal_light}"
+                                           Padding="8"
+                                           PreviewMouseDown="BtnJog_PreviewMouseDown"
+                                           PreviewMouseUp="BtnJog_PreviewMouseUp"
+                                           MouseLeave="BtnJog_MouseLeave" />
+                    <local:ImageButton x:Name="BtnZMinus"
+                                           Grid.Row="4"
+                                           Grid.Column="2"
+                                           Content="Z-"
+                                           Tag="Z-"
+                                           Image="{StaticResource image_down_selected}"
+                                           DisabledImage="{StaticResource image_down_normal_light}"
+                                           Padding="8"
+                                           PreviewMouseDown="BtnJog_PreviewMouseDown"
+                                           PreviewMouseUp="BtnJog_PreviewMouseUp"
+                                           MouseLeave="BtnJog_MouseLeave" />
+                        <local:ImageButton x:Name="BtnR2Plus"
+                                           Grid.Row="4"
+                                           Grid.Column="4"
+                                           Content="R2+"
+                                           Tag="R2+"
+                                           Image="{StaticResource image_turn_right_selected}"
+                                           DisabledImage="{StaticResource image_turn_right_normal_light}"
+                                           Padding="8"
+                                           PreviewMouseDown="BtnJog_PreviewMouseDown"
+                                           PreviewMouseUp="BtnJog_PreviewMouseUp"
+                                           MouseLeave="BtnJog_MouseLeave" />
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

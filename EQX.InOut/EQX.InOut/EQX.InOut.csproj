@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Configurations>Debug;Release;Simulation</Configurations>
+    <Platforms>AnyCPU;x64</Platforms>
+    <!-- Fallback for superprojects that do not define WmxLibDir. -->
+    <WmxLibDir Condition="'$(WmxLibDir)' == ''">$(MSBuildThisFileDirectory)..\..\EQX.Motion\EQX.Motion\ByVendor\WMX\Dll</WmxLibDir>
+    <!-- Set UseWmx=false (e.g. in the superproject Directory.Build.props) to build without WMX DLLs -->
+    <UseWmx Condition="'$(UseWmx)' == ''">true</UseWmx>
+    <DefineConstants Condition="'$(UseWmx)' == 'true'">$(DefineConstants);USE_WMX</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="FluentModbus" Version="5.3.2" />
+    <PackageReference Include="log4net" Version="3.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\EQX.Core\EQX.Core\EQX.Core.csproj" />
+    <ProjectReference Include="..\..\EQX.Motion\EQX.Motion\EQX.Motion.csproj" />
+    <ProjectReference Include="..\..\EQX.ThirdParty\EQX.ThirdParty\EQX.ThirdParty.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseWmx)' == 'true'">
+    <Reference Include="WMX3Api_CLRLib">
+      <HintPath>$(WmxLibDir)\WMX3Api_CLRLib.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="IOApi_CLRLib">
+      <HintPath>$(WmxLibDir)\IOApi_CLRLib.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <None Include="$(WmxLibDir)\IMDll.dll"
+          Link="IMDll.dll"
+          CopyToOutputDirectory="Always" />
+  </ItemGroup>
+
+  <Target Name="ValidateWmxLibraries" BeforeTargets="ResolveReferences" Condition="'$(UseWmx)' == 'true'">
+    <Error Condition="!Exists('$(WmxLibDir)\WMX3Api_CLRLib.dll') Or !Exists('$(WmxLibDir)\IOApi_CLRLib.dll') Or !Exists('$(WmxLibDir)\IMDll.dll')"
+           Text="WMX libraries were not found in the canonical directory '$(WmxLibDir)'." />
+  </Target>
+
+
+  <ItemGroup Condition="'$(UseWmx)' != 'true'">
+    <Compile Remove="ByVendor\WMX\**" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Fallback for superprojects that do not define WmxLibDir. -->
+    <WmxLibDir Condition="'$(WmxLibDir)' == ''">$(MSBuildThisFileDirectory)..\..\EQX.Motion\EQX.Motion\ByVendor\WMX\Dll</WmxLibDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EQX.InOut\EQX.InOut.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(WmxLibDir)\WMX3Api_CLRLib.dll" Link="WMX3Api_CLRLib.dll" CopyToOutputDirectory="Always" />
+    <None Include="$(WmxLibDir)\IOApi_CLRLib.dll" Link="IOApi_CLRLib.dll" CopyToOutputDirectory="Always" />
+    <None Include="$(WmxLibDir)\IMDll.dll" Link="IMDll.dll" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+
+</Project>

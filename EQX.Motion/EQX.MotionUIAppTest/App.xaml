@@ -1,0 +1,15 @@
+﻿<Application x:Class="EQX.MotionUIAppTest.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:EQX.MotionUIAppTest"
+             xmlns:motion="clr-namespace:EQX.Motion;assembly=EQX.Motion"
+             xmlns:controls="clr-namespace:EQX.MotionUIAppTest.Controls"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <DataTemplate DataType="{x:Type motion:MotionBase}">
+                <controls:MotionView />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

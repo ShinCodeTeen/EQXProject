@@ -1,0 +1,417 @@
+﻿<Window x:Class="EQX.UI.MVVM.TPMLossWindowV2"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:comm="clr-namespace:EQX.Core.Communication;assembly=EQX.Core"
+        xmlns:vm="clr-namespace:EQX.UI.MVVM"
+        xmlns:converters="clr-namespace:EQX.UI.Converters"
+        mc:Ignorable="d"
+        WindowStyle="None"
+        FontSize="20"
+        Title="{DynamicResource str_TPMLoss}"
+        WindowStartupLocation="CenterOwner"
+        d:DataContext="{d:DesignInstance Type=vm:TPMLossViewModel}"
+        d:DesignHeight="800"
+        d:DesignWidth="1200">
+    <Window.Resources>
+        <converters:EqualityConverter x:Key="EqualityConverter" />
+
+        <SolidColorBrush x:Key="TableLineBrush"
+                         Color="Black" />
+        <SolidColorBrush x:Key="TableHeaderBrush"
+                         Color="#8DB4E2" />
+        <SolidColorBrush x:Key="TableCellBrush"
+                         Color="White" />
+        <SolidColorBrush x:Key="TableSelectedBrush"
+                         Color="Lime" />
+
+        <!-- Each cell draws its right / bottom line, the table border draws left / top -->
+        <Style x:Key="CellBorder"
+               TargetType="Border">
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource TableLineBrush}" />
+            <Setter Property="BorderThickness"
+                    Value="0,0,1,1" />
+            <Setter Property="Background"
+                    Value="{StaticResource TableCellBrush}" />
+        </Style>
+
+        <Style x:Key="HeaderBorder"
+               TargetType="Border"
+               BasedOn="{StaticResource CellBorder}">
+            <Setter Property="Background"
+                    Value="{StaticResource TableHeaderBrush}" />
+            <Setter Property="BorderThickness"
+                    Value="0,0,1,2" />
+        </Style>
+
+        <Style x:Key="CellText"
+               TargetType="TextBlock">
+            <Setter Property="VerticalAlignment"
+                    Value="Center" />
+            <Setter Property="HorizontalAlignment"
+                    Value="Center" />
+            <Setter Property="TextAlignment"
+                    Value="Center" />
+            <Setter Property="TextWrapping"
+                    Value="Wrap" />
+            <Setter Property="Padding"
+                    Value="5" />
+        </Style>
+
+        <Style x:Key="HeaderText"
+               TargetType="TextBlock"
+               BasedOn="{StaticResource CellText}">
+            <Setter Property="FontSize"
+                    Value="22" />
+        </Style>
+
+        <!-- Description cell: fills the whole cell, turns Lime when it is the selected TPM mode -->
+        <Style x:Key="TerminalStateButton"
+               TargetType="Button">
+            <Setter Property="Background"
+                    Value="Transparent" />
+            <Setter Property="Foreground"
+                    Value="Black" />
+            <Setter Property="Cursor"
+                    Value="Hand" />
+            <Setter Property="Focusable"
+                    Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}">
+                            <TextBlock Text="{TemplateBinding Content}"
+                                       Style="{StaticResource CellText}" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsPressed"
+                         Value="True">
+                    <Setter Property="Background"
+                            Value="#CCCCCC" />
+                </Trigger>
+                <DataTrigger Value="True">
+                    <DataTrigger.Binding>
+                        <MultiBinding Converter="{StaticResource EqualityConverter}">
+                            <Binding Path="SelectedTPMMode" />
+                            <Binding Path="CommandParameter"
+                                     RelativeSource="{RelativeSource Self}" />
+                        </MultiBinding>
+                    </DataTrigger.Binding>
+                    <Setter Property="Background"
+                            Value="{StaticResource TableSelectedBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <GroupBox Header="TPM LOSS REPORT">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Border BorderBrush="{StaticResource TableLineBrush}"
+                    BorderThickness="2,2,1,1"
+                    Margin="5">
+                <Grid>
+                    <!-- EQP STATE | TP Index | Description (left / right part for IRREGULAR_PM) | Code -->
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="205*" />
+                        <ColumnDefinition Width="320*" />
+                        <ColumnDefinition Width="290*" />
+                        <ColumnDefinition Width="385*" />
+                        <ColumnDefinition Width="135*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1.1*" />
+                        <!-- BM -->
+                        <RowDefinition Height="*" />
+                        <!-- PM -->
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <!-- CM -->
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <!-- CHANGE_MODEL -->
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <!-- MATERIAL -->
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Header -->
+                    <Border Grid.Row="0"
+                            Grid.Column="0"
+                            Style="{StaticResource HeaderBorder}">
+                        <TextBlock Text="EQP STATE"
+                                   Style="{StaticResource HeaderText}" />
+                    </Border>
+                    <Border Grid.Row="0"
+                            Grid.Column="1"
+                            Style="{StaticResource HeaderBorder}">
+                        <TextBlock Text="TP Index"
+                                   Style="{StaticResource HeaderText}" />
+                    </Border>
+                    <Border Grid.Row="0"
+                            Grid.Column="2"
+                            Grid.ColumnSpan="2"
+                            Style="{StaticResource HeaderBorder}">
+                        <TextBlock Text="Description"
+                                   Style="{StaticResource HeaderText}" />
+                    </Border>
+                    <Border Grid.Row="0"
+                            Grid.Column="4"
+                            Style="{StaticResource HeaderBorder}">
+                        <TextBlock Text="Code"
+                                   Style="{StaticResource HeaderText}" />
+                    </Border>
+
+                    <!-- EQP STATE -->
+                    <Border Grid.Row="1"
+                            Grid.RowSpan="11"
+                            Grid.Column="0"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="DOWN"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+
+                    <!-- TP Index -->
+                    <Border Grid.Row="1"
+                            Grid.Column="1"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="BM"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+                    <Border Grid.Row="2"
+                            Grid.RowSpan="3"
+                            Grid.Column="1"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="PM"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+                    <Border Grid.Row="5"
+                            Grid.RowSpan="3"
+                            Grid.Column="1"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="CM"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+                    <Border Grid.Row="8"
+                            Grid.RowSpan="2"
+                            Grid.Column="1"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="CHANGE_MODEL"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+                    <Border Grid.Row="10"
+                            Grid.RowSpan="2"
+                            Grid.Column="1"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="MATERIAL"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+
+                    <!-- BM -->
+                    <Border Grid.Row="1"
+                            Grid.Column="2"
+                            Grid.ColumnSpan="2"
+                            Style="{StaticResource CellBorder}">
+                        <Button Content="BREAKDOWN_MANUAL"
+                                Style="{StaticResource TerminalStateButton}"
+                                PreviewMouseLeftButtonDown="BreakDown_Manual_MouseDown"
+                                CommandParameter="{x:Static comm:ETPMLossDesciption.BREAKDOWN_MANUAL}" />
+                    </Border>
+                    <Border Grid.Row="1"
+                            Grid.Column="4"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="03000"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+
+                    <!-- PM -->
+                    <Border Grid.Row="2"
+                            Grid.Column="2"
+                            Grid.ColumnSpan="2"
+                            Style="{StaticResource CellBorder}">
+                        <Button Content="REGULAR_PM"
+                                Style="{StaticResource TerminalStateButton}"
+                                PreviewMouseLeftButtonDown="Regular_PM_MouseDown"
+                                CommandParameter="{x:Static comm:ETPMLossDesciption.REGULAR_PM}" />
+                    </Border>
+                    <Border Grid.Row="2"
+                            Grid.Column="4"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="12000"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+
+                    <Border Grid.Row="3"
+                            Grid.RowSpan="2"
+                            Grid.Column="2"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="IRREGULAR_PM"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+                    <Border Grid.Row="3"
+                            Grid.Column="3"
+                            Style="{StaticResource CellBorder}">
+                        <Button Content="CHECK_EQUIPMENT"
+                                Style="{StaticResource TerminalStateButton}"
+                                Command="{Binding TPMModeSelectCommand}"
+                                CommandParameter="{x:Static comm:ETPMLossDesciption.CHECK_EQUIPMENT}" />
+                    </Border>
+                    <Border Grid.Row="3"
+                            Grid.Column="4"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="15100"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+                    <Border Grid.Row="4"
+                            Grid.Column="3"
+                            Style="{StaticResource CellBorder}">
+                        <Button Content="CHECK_QUALITY"
+                                Style="{StaticResource TerminalStateButton}"
+                                Command="{Binding TPMModeSelectCommand}"
+                                CommandParameter="{x:Static comm:ETPMLossDesciption.CHECK_QUALITY}" />
+                    </Border>
+                    <Border Grid.Row="4"
+                            Grid.Column="4"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="15200"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+
+                    <!-- CM -->
+                    <Border Grid.Row="5"
+                            Grid.Column="2"
+                            Grid.ColumnSpan="2"
+                            Style="{StaticResource CellBorder}">
+                        <Button Content="IMPROVE_EQUIPMENT_EE"
+                                Style="{StaticResource TerminalStateButton}"
+                                PreviewMouseLeftButtonDown="ImproveEquipment_MouseDown"
+                                CommandParameter="{x:Static comm:ETPMLossDesciption.IMPPROVE_EQUIPMENT_EE}" />
+                    </Border>
+                    <Border Grid.Row="5"
+                            Grid.Column="4"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="17200"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+                    <Border Grid.Row="6"
+                            Grid.Column="2"
+                            Grid.ColumnSpan="2"
+                            Style="{StaticResource CellBorder}">
+                        <Button Content="IMPROVE_PROCESSING_EI"
+                                Style="{StaticResource TerminalStateButton}"
+                                PreviewMouseLeftButtonDown="ImproveProcessing_MouseDown"
+                                CommandParameter="{x:Static comm:ETPMLossDesciption.IMPPROVE_PROCESSING_EI}" />
+                    </Border>
+                    <Border Grid.Row="6"
+                            Grid.Column="4"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="17300"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+                    <Border Grid.Row="7"
+                            Grid.Column="2"
+                            Grid.ColumnSpan="2"
+                            Style="{StaticResource CellBorder}">
+                        <Button Content="SETUP_NEW_PRODUCT"
+                                Style="{StaticResource TerminalStateButton}"
+                                PreviewMouseLeftButtonDown="SetupNewProduct_MouseDown"
+                                CommandParameter="{x:Static comm:ETPMLossDesciption.SETUP_NEW_PRODUCT}" />
+                    </Border>
+                    <Border Grid.Row="7"
+                            Grid.Column="4"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="14000"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+
+                    <!-- CHANGE_MODEL -->
+                    <Border Grid.Row="8"
+                            Grid.Column="2"
+                            Grid.ColumnSpan="2"
+                            Style="{StaticResource CellBorder}">
+                        <Button Content="CHANGE_SAME_MODEL"
+                                Style="{StaticResource TerminalStateButton}"
+                                PreviewMouseLeftButtonDown="ChangeSameModel_MouseDown"
+                                CommandParameter="{x:Static comm:ETPMLossDesciption.CHANGE_SAME_MODEL}" />
+                    </Border>
+                    <Border Grid.Row="8"
+                            Grid.Column="4"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="41100"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+                    <Border Grid.Row="9"
+                            Grid.Column="2"
+                            Grid.ColumnSpan="2"
+                            Style="{StaticResource CellBorder}">
+                        <Button Content="CHANGE_DIFFERENT_MODEL"
+                                Style="{StaticResource TerminalStateButton}"
+                                PreviewMouseLeftButtonDown="ChangeDifferentModel_MouseDown"
+                                CommandParameter="{x:Static comm:ETPMLossDesciption.CHANGE_DIFFERENT_MODEL}" />
+                    </Border>
+                    <Border Grid.Row="9"
+                            Grid.Column="4"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="41200"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+
+                    <!-- MATERIAL -->
+                    <Border Grid.Row="10"
+                            Grid.Column="2"
+                            Grid.ColumnSpan="2"
+                            Style="{StaticResource CellBorder}">
+                        <Button Content="CHANGE_MATERIAL"
+                                Style="{StaticResource TerminalStateButton}"
+                                Command="{Binding TPMModeSelectCommand}"
+                                CommandParameter="{x:Static comm:ETPMLossDesciption.CHANGE_MATERIAL}" />
+                    </Border>
+                    <Border Grid.Row="10"
+                            Grid.Column="4"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="35000"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+                    <Border Grid.Row="11"
+                            Grid.Column="2"
+                            Grid.ColumnSpan="2"
+                            Style="{StaticResource CellBorder}">
+                        <Button Content="DOWN_MATERIAL"
+                                Style="{StaticResource TerminalStateButton}"
+                                Command="{Binding TPMModeSelectCommand}"
+                                CommandParameter="{x:Static comm:ETPMLossDesciption.DOWN_MATERIAL}" />
+                    </Border>
+                    <Border Grid.Row="11"
+                            Grid.Column="4"
+                            Style="{StaticResource CellBorder}">
+                        <TextBlock Text="51000"
+                                   Style="{StaticResource CellText}" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Button Content="{DynamicResource str_Confirm}"
+                    Command="{Binding ConfirmCommand}"
+                    FontSize="14"
+                    FontWeight="Bold"
+                    Height="50"
+                    Width="200"
+                    Margin="10"
+                    Grid.Row="1" />
+        </Grid>
+    </GroupBox>
+</Window>
